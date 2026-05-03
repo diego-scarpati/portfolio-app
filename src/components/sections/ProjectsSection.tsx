@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { projects } from "@/data/projects";
 
-export function WorkSection() {
+export function ProjectsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const cardRefs = useRef<(HTMLAnchorElement | null)[]>([]);
 

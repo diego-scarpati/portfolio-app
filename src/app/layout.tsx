@@ -1,153 +1,159 @@
-import type { Metadata, Viewport } from 'next'
-import { Playfair_Display, Inter } from 'next/font/google'
-import Script from 'next/script'
-import { ScrollProgress } from '@/components/ui/ScrollProgress'
-import './globals.css'
+import type { Metadata, Viewport } from "next";
+import { Playfair_Display, Inter } from "next/font/google";
+import Script from "next/script";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import "./globals.css";
 
 const playfairDisplay = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'],
-  variable: '--font-display',
-  display: 'swap',
-})
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  variable: "--font-display",
+  display: "swap",
+});
 
 const inter = Inter({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
-  variable: '--font-body',
-  display: 'swap',
-})
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-body",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://diegoscarpati.dev'),
-  title: 'Diego Scarpati — Senior Fullstack Developer, Sydney',
+  metadataBase: new URL("https://diegoscarpati.dev"),
+  title: "Diego Scarpati — Senior Fullstack Developer, Sydney",
   description:
-    'Senior Fullstack Developer based in Sydney, Australia. Building production-grade web apps, landing pages & Web3 products for Australian businesses.',
+    "Senior Fullstack Developer based in Sydney, Australia. Building production-grade web apps, landing pages & Web3 products for Australian businesses.",
   keywords: [
-    'Fullstack Developer Sydney',
-    'Next.js developer Australia',
-    'React developer Sydney',
-    'TypeScript developer',
-    'Web3 developer',
-    'Solidity developer',
-    'Supabase developer',
-    'freelance developer Sydney',
-    'hire fullstack developer Australia',
+    "Fullstack Developer Sydney",
+    "Next.js developer Australia",
+    "React developer Sydney",
+    "TypeScript developer",
+    "Web3 developer",
+    "Solidity developer",
+    "Supabase developer",
+    "freelance developer Sydney",
+    "hire fullstack developer Australia",
   ],
-  authors: [{ name: 'Diego Scarpati' }],
-  creator: 'Diego Scarpati',
+  authors: [{ name: "Diego Scarpati" }],
+  creator: "Diego Scarpati",
   openGraph: {
-    type: 'website',
-    locale: 'en_AU',
-    url: 'https://diegoscarpati.dev',
-    title: 'Diego Scarpati — Senior Fullstack Developer, Sydney',
+    type: "website",
+    locale: "en_AU",
+    url: "https://diegoscarpati.dev",
+    title: "Diego Scarpati — Senior Fullstack Developer, Sydney",
     description:
-      'Building production-grade web apps, landing pages & Web3 products for Australian businesses.',
-    siteName: 'Diego Scarpati',
+      "Building production-grade web apps, landing pages & Web3 products for Australian businesses.",
+    siteName: "Diego Scarpati",
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Diego Scarpati — Senior Fullstack Developer, Sydney',
+    card: "summary_large_image",
+    title: "Diego Scarpati — Senior Fullstack Developer, Sydney",
     description:
-      'Building production-grade web apps, landing pages & Web3 products for Australian businesses.',
+      "Building production-grade web apps, landing pages & Web3 products for Australian businesses.",
   },
-}
+};
 
 export const viewport: Viewport = {
-  width: 'device-width',
+  width: "device-width",
   initialScale: 1,
-  viewportFit: 'cover',
-}
+  viewportFit: "cover",
+};
 
 const serviceSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: 'Diego Scarpati — Fullstack Development',
-  url: 'https://diegoscarpati.dev',
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Diego Scarpati — Fullstack Development",
+  url: "https://diegoscarpati.dev",
   description:
-    'Senior Fullstack Developer offering web apps, landing pages, and Web3 development for Australian businesses.',
+    "Senior Fullstack Developer offering web apps, landing pages, and Web3 development for Australian businesses.",
   areaServed: {
-    '@type': 'Country',
-    name: 'Australia',
+    "@type": "Country",
+    name: "Australia",
   },
-  priceRange: '$800 - $5000+ AUD',
+  priceRange: "$800 - $5000+ AUD",
   hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'Development Services',
+    "@type": "OfferCatalog",
+    name: "Development Services",
     itemListElement: [
       {
-        '@type': 'Offer',
+        "@type": "Offer",
         itemOffered: {
-          '@type': 'Service',
-          name: 'Landing Page',
-          description: 'Custom-designed, responsive landing page with SEO optimisation.',
+          "@type": "Service",
+          name: "Landing Page",
+          description:
+            "Custom-designed, responsive landing page with SEO optimisation.",
         },
-        price: '800',
-        priceCurrency: 'AUD',
+        price: "800",
+        priceCurrency: "AUD",
       },
       {
-        '@type': 'Offer',
+        "@type": "Offer",
         itemOffered: {
-          '@type': 'Service',
-          name: 'Web Application',
-          description: 'Full-stack web application with auth, database, and APIs.',
+          "@type": "Service",
+          name: "Web Application",
+          description:
+            "Full-stack web application with auth, database, and APIs.",
         },
-        price: '3500',
-        priceCurrency: 'AUD',
+        price: "3500",
+        priceCurrency: "AUD",
       },
       {
-        '@type': 'Offer',
+        "@type": "Offer",
         itemOffered: {
-          '@type': 'Service',
-          name: 'Web3 Projects',
-          description: 'Smart contract integration with full DApp frontend.',
+          "@type": "Service",
+          name: "Web3 Projects",
+          description: "Smart contract integration with full DApp frontend.",
         },
-        price: '3000',
-        priceCurrency: 'AUD',
+        price: "3000",
+        priceCurrency: "AUD",
       },
       {
-        '@type': 'Offer',
+        "@type": "Offer",
         itemOffered: {
-          '@type': 'Service',
-          name: 'MVP Build',
-          description: 'End-to-end product from discovery to deployed MVP.',
+          "@type": "Service",
+          name: "MVP Build",
+          description: "End-to-end product from discovery to deployed MVP.",
         },
-        price: '5000',
-        priceCurrency: 'AUD',
+        price: "5000",
+        priceCurrency: "AUD",
       },
     ],
   },
-}
+};
 
 const personSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Diego Scarpati',
-  jobTitle: 'Senior Fullstack Developer',
-  url: 'https://diegoscarpati.dev',
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Diego Scarpati",
+  jobTitle: "Senior Fullstack Developer",
+  url: "https://diegoscarpati.dev",
   sameAs: [
-    'https://www.linkedin.com/in/diego-scarpati/',
-    'https://github.com/diego-scarpati',
+    "https://www.linkedin.com/in/diego-scarpati/",
+    "https://github.com/diego-scarpati",
   ],
   address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Sydney',
-    addressRegion: 'NSW',
-    addressCountry: 'AU',
+    "@type": "PostalAddress",
+    addressLocality: "Sydney",
+    addressRegion: "NSW",
+    addressCountry: "AU",
   },
   knowsAbout: [
-    'Next.js',
-    'React',
-    'TypeScript',
-    'Node.js',
-    'Supabase',
-    'Solidity',
-    'AWS',
-    'Python',
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Node.js",
+    "Supabase",
+    "Solidity",
+    "AWS",
+    "Python",
   ],
-}
+};
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${playfairDisplay.variable} ${inter.variable}`}>
@@ -179,5 +185,5 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
       </body>
     </html>
-  )
+  );
 }

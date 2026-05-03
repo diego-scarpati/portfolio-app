@@ -20,6 +20,7 @@
   --bg-secondary: #f5f7fa;
   --bg-card: #ffffff;
   --border: #cfd9e8;
+  --mobile-topbar-height: calc(56px + env(safe-area-inset-top, 0px));
   --text-primary: #1d2634;
   --text-secondary: #354d6f;
   --text-muted: #5378a4;
@@ -111,6 +112,10 @@ body {
   position: relative;
 }
 
+.app-scroll-root {
+  min-height: 100dvh;
+}
+
 /* Grain texture overlay */
 body::after {
   content: "";
@@ -127,6 +132,27 @@ section {
   min-height: 100dvh;
   padding-top: 10rem;
   padding-bottom: 10rem;
+}
+
+@media (max-width: 767px) {
+  html,
+  body {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .app-scroll-root {
+    position: fixed;
+    top: var(--mobile-topbar-height);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    scroll-padding-top: 1rem;
+  }
+
 }
 
 /* Form elements — inherit body font (browsers override by default) */

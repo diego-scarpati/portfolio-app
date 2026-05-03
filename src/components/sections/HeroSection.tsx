@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { getScrollRoot, getScrollTop } from "@/lib/scrollRoot";
 
 const TECH = [
   "Next.js",
@@ -22,8 +23,10 @@ export function HeroSection() {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (mq.matches) return;
 
+    const target = getScrollRoot();
+
     const onScroll = () => {
-      const y = window.scrollY;
+      const y = getScrollTop(target);
       if (blob1.current)
         blob1.current.style.transform = `translateY(${y * 0.15}px)`;
       if (blob2.current)
@@ -31,8 +34,11 @@ export function HeroSection() {
       if (blob3.current)
         blob3.current.style.transform = `translateY(${y * 0.12}px)`;
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+
+    onScroll();
+
+    target.addEventListener("scroll", onScroll, { passive: true });
+    return () => target.removeEventListener("scroll", onScroll);
   }, []);
 
   return (

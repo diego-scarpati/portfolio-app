@@ -127,7 +127,7 @@ export function Navbar() {
           right: 0,
           zIndex: 100,
           height: "calc(56px + env(safe-area-inset-top, 0px))",
-          alignItems: "flex-end",
+          alignItems: "center",
           justifyContent: "space-between",
           paddingTop: "env(safe-area-inset-top, 0px)",
           paddingBottom: "0.5rem",

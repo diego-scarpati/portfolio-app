@@ -100,6 +100,7 @@ export function ExperienceSection() {
                   }}
                 />
 
+                {/* Row 1 col 1: employer + title */}
                 <div>
                   <a
                     href={item.url}
@@ -131,19 +132,36 @@ export function ExperienceSection() {
                       fontSize: "0.75rem",
                       letterSpacing: "0.03em",
                       color: "var(--accent-2)",
-                      marginBottom: "0.5rem",
                     }}
                   >
                     {item.title}
                   </p>
+                </div>
 
+                {/* Row 1 col 2: date */}
+                <div
+                  style={{
+                    fontFamily: "var(--font-body)",
+                    fontSize: "0.6rem",
+                    letterSpacing: "0.1em",
+                    textTransform: "uppercase",
+                    color: "var(--text-muted)",
+                    textAlign: "right",
+                    whiteSpace: "nowrap",
+                    paddingTop: "0.2rem",
+                  }}
+                >
+                  {item.start} — {item.end}
+                </div>
+
+                {/* Row 2: brief + technologies — always full width */}
+                <div style={{ gridColumn: "1 / -1", marginTop: "0.5rem" }}>
                   <p
                     style={{
                       fontFamily: "var(--font-body)",
                       fontSize: "0.85rem",
                       color: "var(--text-secondary)",
                       lineHeight: 1.65,
-                      maxWidth: 520,
                     }}
                   >
                     {item.brief}
@@ -175,21 +193,6 @@ export function ExperienceSection() {
                       </span>
                     ))}
                   </div>
-                </div>
-
-                <div
-                  style={{
-                    fontFamily: "var(--font-body)",
-                    fontSize: "0.6rem",
-                    letterSpacing: "0.1em",
-                    textTransform: "uppercase",
-                    color: "var(--text-muted)",
-                    textAlign: "right",
-                    whiteSpace: "nowrap",
-                    paddingTop: "0.2rem",
-                  }}
-                >
-                  {item.start} — {item.end}
                 </div>
               </div>
             </li>
