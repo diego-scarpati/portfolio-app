@@ -3,14 +3,16 @@ export interface Project {
   brief: string;
   technologies: string[];
   url: string;
+  featured?: boolean;
 }
 
 export const projects: Project[] = [
   {
-    title: "Shine & Care Website",
+    title: "Shine & Care Web App",
     brief:
-      "A landing page for an Australian cleaning company on the Northern Beaches area. Built with Next.js and Tailwind CSS, it features a modern, responsive design with smooth scrolling and clear calls to action.",
-    technologies: ["TypeScript", "React", "Next.js", "Tailwind CSS", "V0"],
+      "Built a full-stack web app for a Sydney cleaning business with instant quotes, Google Calendar booking, Gmail notifications, and invoice generation.",
+    featured: true,
+    technologies: ["TypeScript", "React", "Next.js", "Tailwind CSS", "Google Calendar API", "Gmail API"],
     url: "https://shineandcare.com.au/",
   },
   {

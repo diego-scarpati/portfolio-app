@@ -56,7 +56,7 @@ export function ProjectsSection() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {projects.map((project, i) => (
             <a
               key={project.title}
@@ -66,7 +66,7 @@ export function ProjectsSection() {
               href={project.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="reveal-card"
+              className={project.featured ? "reveal-card md:col-span-2" : "reveal-card"}
               style={
                 {
                   transitionDelay: `${i * 90}ms`,
@@ -165,7 +165,7 @@ export function ProjectsSection() {
               </h3>
 
               <p
-                className="line-clamp-2"
+                className={project.featured ? undefined : "line-clamp-2"}
                 style={{
                   fontFamily: "var(--font-body)",
                   fontSize: "0.82rem",
