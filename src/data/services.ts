@@ -26,7 +26,7 @@ export const servicePlans: ServicePlan[] = [
     startingPrice: 800,
     currency: 'AUD',
     timeline: '1–2 weeks',
-    description: 'A high-converting, responsive landing page — designed, built, and deployed.',
+    description: 'A custom, mobile-first page for a product launch or service business, with search optimisation and a contact form or call to action.',
     features: [
       'Custom design (no templates)',
       'Mobile-first, responsive',
@@ -41,7 +41,7 @@ export const servicePlans: ServicePlan[] = [
     startingPrice: 3500,
     currency: 'AUD',
     timeline: '4–8 weeks',
-    description: 'Full-stack web application with auth, database, and all the infrastructure you need.',
+    description: 'A Next.js application for customers or staff, with user accounts, a Supabase database and APIs for your workflows.',
     features: [
       'Next.js 15 + React 19',
       'User authentication (Supabase Auth)',
@@ -57,7 +57,7 @@ export const servicePlans: ServicePlan[] = [
     startingPrice: 3000,
     currency: 'AUD',
     timeline: '3–6 weeks',
-    description: 'Integrate smart contracts into full DApp frontends — from wallet connection to on-chain interactions.',
+    description: 'A React or Next.js frontend that lets users connect a wallet, read EVM smart contract data and submit transactions.',
     features: [
       'Smart contract integration (EVM)',
       'Wallet connection (MetaMask, WalletConnect)',
@@ -72,7 +72,7 @@ export const servicePlans: ServicePlan[] = [
     startingPrice: 5000,
     currency: 'AUD',
     timeline: '6–12 weeks',
-    description: 'End-to-end product build — from discovery to deployed MVP.',
+    description: 'Scope and launch a first version of your product, with authentication, integrations, automated deployment and 30 days of post-launch support.',
     features: [
       'Discovery & scope definition',
       'Full-stack implementation',
@@ -90,7 +90,7 @@ export const retainerPlans: RetainerPlan[] = [
     pricePerMonth: 1500,
     currency: 'AUD',
     hoursPerMonth: 20,
-    description: 'Ongoing development support for growing products.',
+    description: 'Feature development and bug fixes for an existing product, with weekly progress updates.',
     features: [
       '20 hours/month',
       'Feature development & bug fixes',
@@ -104,7 +104,7 @@ export const retainerPlans: RetainerPlan[] = [
     pricePerMonth: 2500,
     currency: 'AUD',
     hoursPerMonth: 40,
-    description: 'Dedicated development capacity for fast-moving teams.',
+    description: 'Ongoing feature development, architecture advice and twice-weekly progress updates for a product team.',
     features: [
       '40 hours/month',
       'Feature development & architecture',

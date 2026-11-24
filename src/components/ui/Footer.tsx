@@ -43,6 +43,11 @@ const SOCIALS = [
       </svg>
     ),
   },
+  {
+    label: 'Hiring guide',
+    href: '/llms.txt',
+    external: false,
+  },
 ]
 
 export function Footer() {

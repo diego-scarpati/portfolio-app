@@ -82,6 +82,7 @@ export function PlansSection() {
           {servicePlans.map((plan, i) => (
             <div
               key={plan.id}
+              id={plan.id}
               ref={(el) => {
                 cardRefs.current[i] = el;
               }}
@@ -298,6 +299,7 @@ export function PlansSection() {
             {retainerPlans.map((plan, i) => (
               <div
                 key={plan.id}
+                id={plan.id}
                 ref={(el) => {
                   cardRefs.current[servicePlans.length + i] = el;
                 }}

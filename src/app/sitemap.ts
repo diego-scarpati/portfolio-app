@@ -1,12 +1,6 @@
 import type { MetadataRoute } from 'next'
+import { profile } from '@/data/profile'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: 'https://diegoscarpati.dev',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 1,
-    },
-  ]
+  return [{ url: `${profile.website}/` }]
 }

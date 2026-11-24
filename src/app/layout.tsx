@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import Script from "next/script";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { hiring, profile } from "@/data/profile";
+import { servicePlans, retainerPlans } from "@/data/services";
 import "./globals.css";
 
 const playfairDisplay = Playfair_Display({
@@ -18,38 +20,33 @@ const inter = Inter({
   display: "swap",
 });
 
+const title = `${profile.name} — ${profile.title}, Sydney`;
+const homepage = `${profile.website}/`;
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://diegoscarpati.dev"),
-  title: "Diego Scarpati — Senior Fullstack Developer, Sydney",
-  description:
-    "Senior Fullstack Developer based in Sydney, Australia. Building production-grade web apps, landing pages & Web3 products for Australian businesses.",
-  keywords: [
-    "Fullstack Developer Sydney",
-    "Next.js developer Australia",
-    "React developer Sydney",
-    "TypeScript developer",
-    "Web3 developer",
-    "Solidity developer",
-    "Supabase developer",
-    "freelance developer Sydney",
-    "hire fullstack developer Australia",
-  ],
-  authors: [{ name: "Diego Scarpati" }],
-  creator: "Diego Scarpati",
+  metadataBase: new URL(profile.website),
+  title,
+  description: profile.description,
+  alternates: {
+    canonical: homepage,
+    types: {
+      "application/json": [{ url: "/api/services", title: "Freelance services and hiring details" }],
+    },
+  },
+  authors: [{ name: profile.name }],
+  creator: profile.name,
   openGraph: {
     type: "website",
     locale: "en_AU",
-    url: "https://diegoscarpati.dev",
-    title: "Diego Scarpati — Senior Fullstack Developer, Sydney",
-    description:
-      "Building production-grade web apps, landing pages & Web3 products for Australian businesses.",
-    siteName: "Diego Scarpati",
+    url: homepage,
+    title,
+    description: profile.description,
+    siteName: profile.name,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Diego Scarpati — Senior Fullstack Developer, Sydney",
-    description:
-      "Building production-grade web apps, landing pages & Web3 products for Australian businesses.",
+    title,
+    description: profile.description,
   },
 };
 
@@ -59,94 +56,68 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-const serviceSchema = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "Diego Scarpati — Fullstack Development",
-  url: "https://diegoscarpati.dev",
-  description:
-    "Senior Fullstack Developer offering web apps, landing pages, and Web3 development for Australian businesses.",
-  areaServed: {
-    "@type": "Country",
-    name: "Australia",
-  },
-  priceRange: "$800 - $5000+ AUD",
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Development Services",
-    itemListElement: [
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Landing Page",
-          description:
-            "Custom-designed, responsive landing page with SEO optimisation.",
-        },
-        price: "800",
-        priceCurrency: "AUD",
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Web Application",
-          description:
-            "Full-stack web application with auth, database, and APIs.",
-        },
-        price: "3500",
-        priceCurrency: "AUD",
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Web3 Projects",
-          description: "Smart contract integration with full DApp frontend.",
-        },
-        price: "3000",
-        priceCurrency: "AUD",
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "MVP Build",
-          description: "End-to-end product from discovery to deployed MVP.",
-        },
-        price: "5000",
-        priceCurrency: "AUD",
-      },
-    ],
-  },
-};
+const provider = { "@id": `${homepage}#developer` };
 
-const personSchema = {
+const profileSchema = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Diego Scarpati",
-  jobTitle: "Senior Fullstack Developer",
-  url: "https://diegoscarpati.dev",
-  sameAs: [
-    "https://www.linkedin.com/in/diego-scarpati/",
-    "https://github.com/diego-scarpati",
-  ],
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Sydney",
-    addressRegion: "NSW",
-    addressCountry: "AU",
+  "@type": "ProfilePage",
+  url: homepage,
+  name: title,
+  mainEntity: {
+    ...provider,
+    "@type": "Person",
+    name: profile.name,
+    jobTitle: profile.title,
+    description: profile.description,
+    url: homepage,
+    email: profile.contact,
+    sameAs: [profile.linkedin, profile.github],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Sydney",
+      addressRegion: "NSW",
+      addressCountry: "AU",
+    },
+    knowsAbout: profile.skills,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "Project and contract inquiries",
+      url: hiring.projectBriefUrl,
+      email: profile.contact,
+    },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Freelance development packages and monthly retainers",
+      url: `${homepage}#plans`,
+      itemListElement: [...servicePlans, ...retainerPlans].map((plan) => ({
+        "@type": "Offer",
+        name: plan.name,
+        url: `${homepage}#${plan.id}`,
+        seller: provider,
+        itemOffered: {
+          "@type": "Service",
+          name: plan.name,
+          description: plan.description,
+          provider,
+          areaServed: { "@type": "Country", name: "Australia" },
+        },
+        priceSpecification: "startingPrice" in plan
+          ? {
+              "@type": "PriceSpecification",
+              minPrice: plan.startingPrice,
+              priceCurrency: plan.currency,
+            }
+          : {
+              "@type": "UnitPriceSpecification",
+              price: plan.pricePerMonth,
+              priceCurrency: plan.currency,
+              unitCode: "MON",
+              unitText: "month",
+              description: `${plan.hoursPerMonth} hours per month`,
+            },
+      })),
+    },
   },
-  knowsAbout: [
-    "Next.js",
-    "React",
-    "TypeScript",
-    "Node.js",
-    "Supabase",
-    "Solidity",
-    "AWS",
-    "Python",
-  ],
 };
 
 export default function RootLayout({
@@ -156,6 +127,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="describedby" type="text/plain" href="/llms.txt" title="Freelance hiring guide" />
+      </head>
       <body className={`${playfairDisplay.variable} ${inter.variable}`}>
         {/*
           beforeInteractive injects into the server-rendered <head> at the framework level,
@@ -169,17 +143,9 @@ export default function RootLayout({
             __html: `(function(){try{var t=localStorage.getItem('theme');var d=(t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){}})();`,
           }}
         />
-        <Script
-          id="person-schema"
-          strategy="beforeInteractive"
+        <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
-        />
-        <Script
-          id="service-schema"
-          strategy="beforeInteractive"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(profileSchema).replace(/</g, "\\u003c") }}
         />
         <ScrollProgress />
         {children}

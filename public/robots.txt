@@ -1,13 +1,6 @@
 User-agent: *
 Allow: /
 
-User-agent: GPTBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-Sitemap: https://diegoscarpati.dev/sitemap.xml
+# Freelance services, rates, projects and contact details:
+# https://www.diegoscarpati.com/llms.txt
+Sitemap: https://www.diegoscarpati.com/sitemap.xml
