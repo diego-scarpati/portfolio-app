@@ -58,8 +58,24 @@ export function ContactSection() {
   const [errorMessage, setErrorMessage] = useState<string | undefined>();
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState<string | undefined>();
+  const [hasAttemptedEmailSubmit, setHasAttemptedEmailSubmit] = useState(false);
   const [service, setService] = useState("");
   const [budget, setBudget] = useState("");
+  const emailIsValid = isValidEmail(email);
+
+  useEffect(() => {
+    if (!email && !hasAttemptedEmailSubmit) {
+      setEmailError(undefined);
+      return;
+    }
+
+    const timeout = window.setTimeout(() => {
+      setEmailError(
+        isValidEmail(email) ? undefined : "Please enter a valid email address."
+      );
+    }, 500);
+    return () => window.clearTimeout(timeout);
+  }, [email, hasAttemptedEmailSubmit]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -95,7 +111,7 @@ export function ContactSection() {
     const form = new FormData(e.currentTarget);
     const submittedEmail = String(form.get("email") ?? "");
     if (!isValidEmail(submittedEmail)) {
-      setEmailError("Please enter a valid email address.");
+      setHasAttemptedEmailSubmit(true);
       return;
     }
     setEmailError(undefined);
@@ -343,13 +359,7 @@ export function ContactSection() {
                       borderColor: emailError ? "rgba(239,68,68,0.8)" : "var(--border)",
                     }}
                     onChange={(e) => {
-                      const value = e.target.value;
-                      setEmail(value);
-                      setEmailError(
-                        value && !isValidEmail(value)
-                          ? "Please enter a valid email address."
-                          : undefined
-                      );
+                      setEmail(e.target.value);
                     }}
                     onFocus={focusBorder}
                     onBlur={(e) => {
@@ -458,28 +468,35 @@ export function ContactSection() {
               <div>
                 <button
                   type="submit"
-                  disabled={status === "submitting"}
+                  disabled={status === "submitting" || !emailIsValid}
                   style={{
                     fontFamily: "var(--font-body)",
                     fontWeight: 600,
                     fontSize: "0.62rem",
                     letterSpacing: "0.18em",
                     textTransform: "uppercase",
-                    background: "var(--accent)",
+                    background: emailIsValid
+                      ? "var(--accent)"
+                      : "color-mix(in srgb, var(--accent) 50%, #808080)",
                     color: "var(--accent-text)",
                     borderRadius: 999,
                     border: "none",
                     padding: "0.85rem 2rem",
-                    cursor: status === "submitting" ? "not-allowed" : "pointer",
+                    cursor:
+                      status === "submitting" || !emailIsValid
+                        ? "not-allowed"
+                        : "pointer",
                     opacity: status === "submitting" ? 0.6 : 1,
                     transition: "background 0.2s, opacity 0.2s",
                   }}
                   onMouseEnter={(e) => {
-                    if (status !== "submitting")
+                    if (status !== "submitting" && emailIsValid)
                       e.currentTarget.style.background = "var(--accent-hover)";
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.background = "var(--accent)";
+                    e.currentTarget.style.background = emailIsValid
+                      ? "var(--accent)"
+                      : "color-mix(in srgb, var(--accent) 50%, #808080)";
                   }}
                 >
                   {status === "submitting" ? "Sending..." : "Send Brief →"}
