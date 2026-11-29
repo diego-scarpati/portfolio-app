@@ -24,6 +24,10 @@ const BUDGETS = [
 
 type Status = "idle" | "submitting" | "success" | "error";
 
+function isValidEmail(email: string): boolean {
+  return email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
 const labelStyle: React.CSSProperties = {
   display: "block",
   fontFamily: "var(--font-body)",
@@ -52,6 +56,8 @@ export function ContactSection() {
   const [status, setStatus] = useState<Status>("idle");
   const [honeypot, setHoneypot] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | undefined>();
+  const [email, setEmail] = useState("");
+  const [emailError, setEmailError] = useState<string | undefined>();
   const [service, setService] = useState("");
   const [budget, setBudget] = useState("");
 
@@ -86,13 +92,19 @@ export function ContactSection() {
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const form = new FormData(e.currentTarget);
+    const submittedEmail = String(form.get("email") ?? "");
+    if (!isValidEmail(submittedEmail)) {
+      setEmailError("Please enter a valid email address.");
+      return;
+    }
+    setEmailError(undefined);
     setStatus("submitting");
     setErrorMessage(undefined);
 
-    const form = new FormData(e.currentTarget);
     const data: ContactFormData = {
       name: String(form.get("name") ?? ""),
-      email: String(form.get("email") ?? ""),
+      email: submittedEmail,
       company: (form.get("company") as string) || undefined,
       service: String(form.get("service") ?? ""),
       budget: String(form.get("budget") ?? ""),
@@ -272,6 +284,7 @@ export function ContactSection() {
           ) : (
             <form
               onSubmit={handleSubmit}
+              noValidate
               style={{
                 display: "flex",
                 flexDirection: "column",
@@ -322,10 +335,45 @@ export function ContactSection() {
                     type="email"
                     required
                     placeholder="you@company.com"
-                    style={inputStyle}
+                    value={email}
+                    aria-invalid={Boolean(emailError)}
+                    aria-describedby={emailError ? "email-error" : undefined}
+                    style={{
+                      ...inputStyle,
+                      borderColor: emailError ? "rgba(239,68,68,0.8)" : "var(--border)",
+                    }}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      setEmail(value);
+                      setEmailError(
+                        value && !isValidEmail(value)
+                          ? "Please enter a valid email address."
+                          : undefined
+                      );
+                    }}
                     onFocus={focusBorder}
-                    onBlur={blurBorder}
+                    onBlur={(e) => {
+                      if (emailError) {
+                        e.currentTarget.style.borderColor = "rgba(239,68,68,0.8)";
+                      } else {
+                        blurBorder(e);
+                      }
+                    }}
                   />
+                  {emailError && (
+                    <p
+                      id="email-error"
+                      role="alert"
+                      style={{
+                        marginTop: "0.45rem",
+                        fontFamily: "var(--font-body)",
+                        fontSize: "0.75rem",
+                        color: "#f87171",
+                      }}
+                    >
+                      {emailError}
+                    </p>
+                  )}
                 </div>
               </div>
 
