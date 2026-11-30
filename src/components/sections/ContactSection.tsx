@@ -52,6 +52,7 @@ const inputStyle: React.CSSProperties = {
 };
 
 export function ContactSection() {
+  const attempt = useRef<{ payload: string; id: string } | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [honeypot, setHoneypot] = useState("");
@@ -128,8 +129,40 @@ export function ContactSection() {
       honeypot,
     };
 
-    const result = await submitContactForm(data);
+    const payload = JSON.stringify(data);
+    if (attempt.current?.payload !== payload) {
+      attempt.current = { payload, id: crypto.randomUUID() };
+    }
+    const submission = attempt.current;
+    // Retain just a digest and opaque ID across reloads after an ambiguous response.
+    let storageKey = "";
+    try {
+      const digest = await crypto.subtle.digest(
+        "SHA-256",
+        new TextEncoder().encode(payload)
+      );
+      storageKey =
+        "brief:" +
+        Array.from(new Uint8Array(digest), (b) =>
+          b.toString(16).padStart(2, "0")
+        ).join("");
+      const previous = sessionStorage.getItem(storageKey);
+      if (previous) submission.id = previous;
+      sessionStorage.setItem(storageKey, submission.id);
+    } catch {
+      /* In-memory retry identity still works when storage is disabled. */
+    }
+    const result = await submitContactForm(data, submission.id).catch(() => ({
+      success: false,
+      error: "Could not confirm your submission. Please try again.",
+    }));
     if (result.success) {
+      attempt.current = null;
+      try {
+        sessionStorage.removeItem(storageKey);
+      } catch {
+        /* Storage is optional. */
+      }
       setStatus("success");
     } else {
       setStatus("error");
@@ -260,7 +293,7 @@ export function ContactSection() {
                     fontSize: "0.95rem",
                   }}
                 >
-                  I&apos;ll be in touch within 24 hours.
+                  I&apos;ll follow up personally within 24 hours.
                 </p>
               </div>
               <button

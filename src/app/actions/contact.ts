@@ -2,7 +2,8 @@
 
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+import { cleanBrief, notification, validId } from "@/lib/leads/brief.mjs";
+import { reviewBackend } from "@/lib/leads/backend";
 const CONTACT_EMAIL = process.env.CONTACT_EMAIL ?? "diegoscarpati13@gmail.com";
 
 export interface ContactFormData {
@@ -15,59 +16,39 @@ export interface ContactFormData {
   honeypot?: string; // spam trap
 }
 
-function isValidEmail(email: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-}
-
 export async function submitContactForm(
-  data: ContactFormData
+  data: ContactFormData,
+  id: string = crypto.randomUUID()
 ): Promise<{ success: boolean; error?: string }> {
-  // Honeypot check — bots fill hidden fields
-  if (data.honeypot) {
-    return { success: true }; // silently succeed to confuse bots
-  }
-
-  // Input validation
-  if (!data.name || data.name.trim().length < 2 || data.name.length > 100) {
-    return { success: false, error: "Please enter your name." };
-  }
-  if (!data.email || !isValidEmail(data.email) || data.email.length > 254) {
-    return { success: false, error: "Please enter a valid email address." };
-  }
-  if (
-    !data.message ||
-    data.message.trim().length < 10 ||
-    data.message.length > 5000
-  ) {
+  if (data?.honeypot) return { success: true };
+  const brief = cleanBrief(data);
+  if (!brief || !validId(id))
     return {
       success: false,
-      error: "Please describe your project (10–5000 characters).",
+      error:
+        "Please check your contact details and project description (10–5000 characters).",
     };
-  }
-  if (data.company && data.company.length > 200) {
-    return { success: false, error: "Company name is too long." };
-  }
-
   try {
-    await resend.emails.send({
-      from: "Portfolio Contact <onboarding@resend.dev>",
-      to: CONTACT_EMAIL,
-      replyTo: data.email,
-      subject: `New project brief from ${data.name}${data.company ? ` (${data.company})` : ""}`,
-      text: `
-Name: ${data.name}
-Email: ${data.email}
-Company: ${data.company ?? "Not specified"}
-Service: ${data.service}
-Budget: ${data.budget}
-
-Project Description:
-${data.message}
-      `.trim(),
-    });
+    if (process.env.LEAD_REVIEW_URL) {
+      const result = await reviewBackend(false, {
+        method: "POST",
+        body: JSON.stringify({ id, data: brief }),
+      });
+      if (!result.ok) throw new Error("Queue unavailable");
+    } else {
+      const resend = new Resend(process.env.RESEND_API_KEY);
+      const result = await resend.emails.send(
+        { ...notification(brief, CONTACT_EMAIL), replyTo: brief.email },
+        { idempotencyKey: `brief/${id}` }
+      );
+      if (result.error) throw new Error("Notification unavailable");
+    }
     return { success: true };
-  } catch (error) {
-    console.error("Contact form error:", error);
-    return { success: false, error: "Failed to send email. Please try again." };
+  } catch {
+    console.error("Contact submission not confirmed", id);
+    return {
+      success: false,
+      error: "Could not confirm your submission. Please try again.",
+    };
   }
 }

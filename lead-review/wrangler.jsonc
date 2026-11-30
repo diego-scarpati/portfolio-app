@@ -1,0 +1,14 @@
+{
+  "name": "portfolio-lead-review",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-06-01",
+  "observability": { "enabled": false },
+  "durable_objects": {
+    "bindings": [{ "name": "INBOX", "class_name": "LeadInbox" }],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LeadInbox"] }],
+  "vars": {
+    "CONTACT_EMAIL": "diegoscarpati13@gmail.com",
+    "LEAD_REPLY_FROM": "Diego Scarpati <contact@diegoscarpati.com>"
+  }
+}
