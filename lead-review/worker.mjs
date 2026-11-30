@@ -33,7 +33,10 @@ export class LeadInbox extends DurableObject {
           reply_to: owner,
           headers: { "Auto-Submitted": "auto-generated" },
           subject: kind === "receipt" ? "I received your project brief" : draft.subject,
-          text: kind === "receipt" ? "Thanks for sending your project brief. I’ve received it." : draft.body,
+          text:
+            kind === "receipt"
+              ? `Hi ${brief.name.split(/\s/u)[0]},\n\nThanks for thinking of me for your project. I’ve received your brief and look forward to reading it. I’ll get back to you personally within 24 hours.\n\nAll the best,\nDiego`
+              : draft.body,
         }),
     };
     this.inbox = new Inbox(ctx.storage, notify, undefined, Date.now, visitor);

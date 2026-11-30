@@ -62,6 +62,6 @@ export async function draftReply(brief, { OPENAI_API_KEY, OPENAI_MODEL }) {
 
   return {
     subject: "A follow-up on your project brief",
-    body: `Hi there,\n\n${text}\n\nI’ll follow up personally within 24 hours of your submission.\n\nThanks,\nDiego\n\nThis initial reply was generated automatically.`,
+    body: `Hi there,\n\n${text}\n\nI’ll follow up personally within 24 hours of your submission.\n\nThanks,\nDiego`,
   };
 }
