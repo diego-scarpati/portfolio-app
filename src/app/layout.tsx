@@ -128,6 +128,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <meta name="business-profile-verification" content="SaXt0-MvgNiofIIO7JpeSXqF-qNB2_-TDsa1Ei771Lk" />
         <link rel="describedby" type="text/plain" href="/llms.txt" title="Freelance hiring guide" />
       </head>
       <body className={`${playfairDisplay.variable} ${inter.variable}`}>
